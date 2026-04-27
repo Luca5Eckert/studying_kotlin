@@ -4,24 +4,21 @@ class Machine(
     val id: String,
     var name: String,
     var status: String = "OK",
-    val entries: MutableList<Entry> = mutableListOf()
 ) {
 
-    fun addEntry(value: Double) {
-        println("Adding entry with value: $value to machine: $name")
-        val entry = Entry(this, value, System.currentTimeMillis())
-
+    fun addEntry(entry: Entry) {
         verifyStateOfMachine(entry);
-
-        entries.add(entry)
     }
 
     private fun verifyStateOfMachine(entry: Entry) {
-        if(entry.value > 80) status = "CRITICAL"
-        if(entry.value > 60) status = "NORMAL"
-        if(entry.value < 80) status = "WARNING"
+        val newStatus = when {
+             entry.value > 80 -> "CRITICAL"
+             entry.value > 60 -> "NORMAL"
+             else -> "OK"
+        }
 
-        println("Machine: $name, Status: $status")
+        println("Updating machine state to: $newStatus")
+        status = newStatus;
     }
 
 }

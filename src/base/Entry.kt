@@ -1,7 +1,7 @@
 package base
 
 data class Entry(
-    val machine: Machine,
     val value: Double,
-    val timestamp: Long
+    val timestamp: Long,
+    val sensor: Sensor
 )
